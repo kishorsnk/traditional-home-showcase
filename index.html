@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Traditional Home — a visual gallery of our home design." />
+  <meta name="theme-color" content="#f6f3ec" />
+  <title>Traditional Home | Design Gallery</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Traditional Home home">
+      <span class="brand-mark">TH</span>
+      <span><strong>TRADITIONAL HOME</strong><small>DESIGN GALLERY</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#ground-floor" class="nav-link active" data-floor-link="ground">Ground Floor</a>
+      <a href="#first-floor" class="nav-link" data-floor-link="first">First Floor</a>
+      <a href="#exterior" class="nav-link" data-floor-link="exterior">Exterior</a>
+      <a href="#all-images" class="nav-link" data-floor-link="all">All Images</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">OUR HOME · OUR STORY</p>
+      <h1>Traditional Home</h1>
+      <p class="intro-copy">A collection of spaces, details and ideas for our home.</p>
+      <div class="intro-rule"><span></span></div>
+    </section>
+
+    <section class="gallery-section" id="ground-floor">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / GROUND LEVEL</p><h2>Ground Floor</h2></div>
+        <span class="section-count" id="groundCount">10 spaces</span>
+      </div>
+      <div class="room-filters" id="groundFilters" aria-label="Ground floor room filters"></div>
+      <div class="gallery-grid" id="groundGallery"></div>
+    </section>
+
+    <section class="gallery-section" id="first-floor">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / UPPER LEVEL</p><h2>First Floor</h2></div>
+        <span class="section-count" id="firstCount">7 spaces</span>
+      </div>
+      <div class="room-filters" id="firstFilters" aria-label="First floor room filters"></div>
+      <div class="gallery-grid" id="firstGallery"></div>
+    </section>
+
+    <section class="gallery-section" id="exterior">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / ARCHITECTURE</p><h2>Exterior</h2></div>
+        <span class="section-count" id="exteriorCount">4 views</span>
+      </div>
+      <div class="room-filters" id="exteriorFilters" aria-label="Exterior filters"></div>
+      <div class="gallery-grid" id="exteriorGallery"></div>
+    </section>
+
+    <section class="gallery-section all-section" id="all-images">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 / COMPLETE COLLECTION</p><h2>All Images</h2></div>
+        <span class="section-count" id="allCount">All designs</span>
+      </div>
+      <div class="room-filters" id="allFilters"></div>
+      <div class="gallery-grid" id="allGallery"></div>
+    </section>
+  </main>
+
+  <footer><span>TRADITIONAL HOME</span><span>DESIGN GALLERY</span></footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <button class="lightbox-arrow previous" id="lightboxPrev" aria-label="Previous image">‹</button>
+    <figure>
+      <img id="lightboxImage" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
+    <div class="lightbox-tools">
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <script src="js/gallery-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

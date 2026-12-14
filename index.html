@@ -79,10 +79,23 @@
     </figure>
     <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
     <div class="lightbox-tools">
-      <button id="zoomOut" aria-label="Zoom out">−</button>
-      <span id="zoomLabel">100%</span>
-      <button id="zoomIn" aria-label="Zoom in">+</button>
-    </div>
+  <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+
+  <span id="zoomLabel">100%</span>
+
+  <button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+
+  <span class="tools-divider" aria-hidden="true"></span>
+
+  <button
+    id="rotateImage"
+    class="rotate-button"
+    aria-label="Rotate image"
+    title="Rotate image"
+  >
+    ↻ <span>Rotate</span>
+  </button>
+</div>
   </div>
   <script src="js/gallery-data.js"></script>
   <script src="js/main.js"></script>

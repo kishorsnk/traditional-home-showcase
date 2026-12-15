@@ -569,14 +569,7 @@ footer {
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* =========================================
-   ROTATED IMAGE LAYOUT
-========================================= */
 
-.lightbox.rotated figure img {
-  max-width: calc(100vh - 125px);
-  max-height: calc(100vw - 105px);
-}
 
 /* =========================================
    TABLET RESPONSIVE
@@ -806,4 +799,188 @@ footer {
     padding: 0 8px;
   }
 
+}
+/* =========================================
+   LANDSCAPE VIEWER - COMPLETE LIGHTBOX
+========================================= */
+
+/* Viewer stage containing image and every control */
+.lightbox-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Normal portrait image */
+.lightbox-stage figure {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  margin: 0;
+  gap: 10px;
+}
+
+.lightbox-stage figure img {
+  display: block;
+  max-width: calc(100vw - 150px);
+  max-height: calc(100dvh - 165px);
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+/* Keep all controls attached to the stage */
+.lightbox-stage .lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+}
+
+.lightbox-stage .lightbox-arrow {
+  position: absolute;
+  top: 50%;
+}
+
+.lightbox-stage .lightbox-arrow.previous {
+  left: 14px;
+}
+
+.lightbox-stage .lightbox-arrow.next {
+  right: 14px;
+}
+
+.lightbox-stage .lightbox-tools {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* =========================================
+   MOBILE LANDSCAPE MODE
+========================================= */
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+  .lightbox.landscape-mode .lightbox-stage {
+    width: 100dvh;
+    height: 100vw;
+    height: 100dvw;
+
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center;
+
+    overflow: hidden;
+  }
+
+  .lightbox.landscape-mode .lightbox-stage figure {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 50px 65px;
+    gap: 6px;
+  }
+
+  .lightbox.landscape-mode .lightbox-stage figure img {
+    max-width: calc(100% - 20px);
+    max-height: calc(100% - 55px);
+
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .lightbox.landscape-mode .lightbox-stage figcaption {
+    font-size: 13px;
+  }
+
+  /* Navigation arrows remain beside the image */
+  .lightbox.landscape-mode .lightbox-arrow {
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 34px;
+  }
+
+  .lightbox.landscape-mode .lightbox-arrow.previous {
+    left: 8px;
+  }
+
+  .lightbox.landscape-mode .lightbox-arrow.next {
+    right: 8px;
+  }
+
+  /* Close button stays in the viewer's top corner */
+  .lightbox.landscape-mode .lightbox-close {
+    top: 8px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 27px;
+  }
+
+  /* Zoom controls stay inside the rotated viewer */
+  .lightbox.landscape-mode .lightbox-tools {
+    bottom: 8px;
+    left: 50%;
+    gap: 8px;
+    padding: 5px 9px;
+    min-height: 42px;
+    transform: translateX(-50%);
+  }
+
+  .lightbox.landscape-mode .lightbox-tools button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .lightbox-stage figure img {
+    max-width: calc(100vw - 110px);
+  }
+
+  .lightbox.landscape-mode .lightbox-stage figure {
+    padding: 45px 55px;
+  }
+
+  .lightbox.landscape-mode .lightbox-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 29px;
+  }
+
+  .lightbox.landscape-mode .lightbox-tools {
+    gap: 5px;
+    padding: 4px 7px;
+  }
 }

@@ -1,4 +1,3 @@
-
 (() => {
   const gallery = window.HOME_GALLERY || [];
 
@@ -45,6 +44,7 @@
   let activeIndex = 0;
   let zoom = 1;
   let rotation = 0;
+  let landscapeMode = false;
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({
@@ -73,7 +73,6 @@
           loading="lazy"
           onerror="this.closest('button').classList.add('image-missing');this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<span class=&quot;missing-label&quot;>Add image: ${esc(item.title)}</span>')"
         >
-
         <span class="card-caption">
           <small>${esc(item.room)}</small>
           ${esc(item.title)}
@@ -125,13 +124,10 @@
     });
 
     grid.querySelectorAll(".gallery-card").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openItem(btn.dataset.id);
-      });
+      btn.addEventListener("click", () => openItem(btn.dataset.id));
     });
   }
 
-  // Initial gallery rendering
   configs.forEach((config) => render(config));
 
   // =====================================
@@ -143,34 +139,63 @@
     if (element) element.textContent = text;
   };
 
-  updateCount(
-    "groundCount",
-    `${gallery.filter(i => i.floor === "ground").length} spaces`
-  );
-
-  updateCount(
-    "firstCount",
-    `${gallery.filter(i => i.floor === "first").length} spaces`
-  );
-
-  updateCount(
-    "exteriorCount",
-    `${gallery.filter(i => i.floor === "exterior").length} views`
-  );
-
+  updateCount("groundCount", `${gallery.filter(i => i.floor === "ground").length} spaces`);
+  updateCount("firstCount", `${gallery.filter(i => i.floor === "first").length} spaces`);
+  updateCount("exteriorCount", `${gallery.filter(i => i.floor === "exterior").length} views`);
   updateCount("allCount", `${gallery.length} images`);
 
   // =====================================
-  // IMAGE PREVIEW ELEMENTS
+  // LIGHTBOX ELEMENTS
   // =====================================
 
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightboxImage");
   const lbCaption = document.getElementById("lightboxCaption");
+  const zoomLabel = document.getElementById("zoomLabel");
+  const rotateButton = document.getElementById("rotateImage");
 
   if (!lightbox || !lbImg || !lbCaption) return;
 
-  const zoomLabel = document.getElementById("zoomLabel");
+  const isMobilePortrait = () =>
+    window.matchMedia("(max-width: 600px) and (orientation: portrait)").matches;
+
+  // =====================================
+  // UPDATE IMAGE TRANSFORM
+  // =====================================
+
+  function updateImageTransform() {
+    lbImg.style.transform = `rotate(${rotation}deg) scale(${zoom})`;
+
+    if (zoomLabel) {
+      zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+    }
+  }
+
+  // =====================================
+  // UPDATE VIEWING MODE
+  // =====================================
+
+  function updateViewingMode() {
+    lightbox.classList.toggle("landscape-mode", landscapeMode);
+
+    if (rotateButton) {
+      const label = rotateButton.querySelector("span");
+
+      if (label) {
+        label.textContent = landscapeMode ? "Portrait" : "Landscape";
+      }
+
+      rotateButton.setAttribute(
+        "aria-label",
+        landscapeMode ? "Return to portrait view" : "Switch to landscape view"
+      );
+
+      rotateButton.setAttribute(
+        "title",
+        landscapeMode ? "Return to portrait view" : "Switch to landscape view"
+      );
+    }
+  }
 
   // =====================================
   // OPEN IMAGE
@@ -185,26 +210,16 @@
 
     if (activeIndex < 0) return;
 
+    zoom = 1;
+    rotation = 0;
+    landscapeMode = false;
+
+    updateViewingMode();
     showItem();
 
     lightbox.classList.add("open");
-
     lightbox.setAttribute("aria-hidden", "false");
-
     document.body.style.overflow = "hidden";
-  }
-
-  // =====================================
-  // UPDATE IMAGE TRANSFORM
-  // =====================================
-
-  function updateImageTransform() {
-    lbImg.style.transform =
-      `rotate(${rotation}deg) scale(${zoom})`;
-
-    if (zoomLabel) {
-      zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
-    }
   }
 
   // =====================================
@@ -216,18 +231,17 @@
 
     if (!item) return;
 
-    // Reset zoom and rotation for every image
     zoom = 1;
     rotation = 0;
 
-    lightbox.classList.remove("rotated");
-
     lbImg.src = item.image;
     lbImg.alt = item.title;
-
     lbCaption.textContent = item.title;
 
     updateImageTransform();
+
+    // Do not reset landscapeMode here.
+    // It must remain active when navigating images.
   }
 
   // =====================================
@@ -235,11 +249,16 @@
   // =====================================
 
   function close() {
-    lightbox.classList.remove("open", "rotated");
+    lightbox.classList.remove("open", "landscape-mode");
 
     lightbox.setAttribute("aria-hidden", "true");
-
     document.body.style.overflow = "";
+
+    landscapeMode = false;
+    rotation = 0;
+    zoom = 1;
+
+    updateViewingMode();
   }
 
   // =====================================
@@ -257,54 +276,46 @@
   }
 
   // =====================================
-  // ZOOM IN
+  // ZOOM IN / OUT
   // =====================================
 
   const zoomIn = document.getElementById("zoomIn");
+  const zoomOut = document.getElementById("zoomOut");
 
   if (zoomIn) {
     zoomIn.addEventListener("click", () => {
       zoom = Math.min(zoom + 0.2, 3);
-
       updateImageTransform();
     });
   }
-
-  // =====================================
-  // ZOOM OUT
-  // =====================================
-
-  const zoomOut = document.getElementById("zoomOut");
 
   if (zoomOut) {
     zoomOut.addEventListener("click", () => {
       zoom = Math.max(zoom - 0.2, 1);
-
       updateImageTransform();
     });
   }
 
   // =====================================
-  // ROTATE IMAGE - 90 DEGREE STEPS
+  // LANDSCAPE / IMAGE ROTATION
   // =====================================
-
-  const rotateButton = document.getElementById("rotateImage");
 
   if (rotateButton) {
     rotateButton.addEventListener("click", () => {
+      if (isMobilePortrait()) {
+        // Mobile: rotate the complete viewer.
+        landscapeMode = !landscapeMode;
+        rotation = 0;
+        zoom = 1;
 
-      // Rotate clockwise by 90 degrees
-      rotation = (rotation + 90) % 360;
-
-      // Update rotated image layout
-      lightbox.classList.toggle(
-        "rotated",
-        rotation === 90 || rotation === 270
-      );
-
-      // Preserve current zoom level
-      updateImageTransform();
-
+        updateViewingMode();
+        updateImageTransform();
+      } else {
+        // Desktop or an already-landscape phone:
+        // retain the original image rotation behaviour.
+        rotation = (rotation + 90) % 360;
+        updateImageTransform();
+      }
     });
   }
 
@@ -316,23 +327,12 @@
   const prevButton = document.getElementById("lightboxPrev");
   const nextButton = document.getElementById("lightboxNext");
 
-  if (closeButton) {
-    closeButton.addEventListener("click", close);
-  }
+  if (closeButton) closeButton.addEventListener("click", close);
+  if (prevButton) prevButton.addEventListener("click", () => move(-1));
+  if (nextButton) nextButton.addEventListener("click", () => move(1));
 
-  if (prevButton) {
-    prevButton.addEventListener("click", () => move(-1));
-  }
-
-  if (nextButton) {
-    nextButton.addEventListener("click", () => move(1));
-  }
-
-  // Close preview when clicking outside the image
   lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      close();
-    }
+    if (event.target === lightbox) close();
   });
 
   // =====================================
@@ -340,21 +340,11 @@
   // =====================================
 
   document.addEventListener("keydown", (event) => {
-
     if (!lightbox.classList.contains("open")) return;
 
-    if (event.key === "Escape") {
-      close();
-    }
-
-    if (event.key === "ArrowRight") {
-      move(1);
-    }
-
-    if (event.key === "ArrowLeft") {
-      move(-1);
-    }
-
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowRight") move(1);
+    if (event.key === "ArrowLeft") move(-1);
   });
 
   // =====================================
@@ -365,24 +355,14 @@
   const nav = document.getElementById("mainNav");
 
   if (toggle && nav) {
-
     toggle.addEventListener("click", () => {
-
       const isOpen = nav.classList.toggle("open");
-
-      toggle.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
+      toggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     nav.querySelectorAll("a").forEach((link) => {
-
       link.addEventListener("click", () => {
-
         nav.classList.remove("open");
-
         toggle.setAttribute("aria-expanded", "false");
 
         nav.querySelectorAll("a").forEach((item) => {
@@ -390,11 +370,7 @@
         });
 
         link.classList.add("active");
-
       });
-
     });
-
   }
-
 })();

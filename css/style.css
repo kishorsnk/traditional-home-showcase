@@ -787,12 +787,10 @@ footer {
 ========================================= */
 
 @media (max-width: 380px) {
-
   .lightbox {
     padding-left: 48px;
     padding-right: 48px;
   }
-
   .lightbox-arrow {
     width: 40px;
     height: 40px;

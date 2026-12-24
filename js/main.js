@@ -34,8 +34,7 @@
       grid: "exteriorGallery",
       filters: "exteriorFilters",
       rooms: [
-        "All", "Front Elevation", "Side View",
-        "Rear View", "Night View"
+        "All", "Front Elevation", "Night View"
       ]
     },
     {

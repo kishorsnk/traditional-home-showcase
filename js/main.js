@@ -3,13 +3,21 @@
 
   const configs = [
     {
+      key: "plan",
+      grid: "planGallery",
+      filters: "planFilters",
+      rooms: [
+        "All",
+      ]
+    },
+    {
       key: "ground",
       grid: "groundGallery",
       filters: "groundFilters",
       rooms: [
         "All", "Front", "Parking", "Hall", "Kitchen",
         "Bedroom 1", "Bedroom 2", "Pooja Room",
-        "Bathroom", "Attached Bathroom", "Utility", "Staircase"
+        "Bathroom", "Utility", "Staircase"
       ]
     },
     {

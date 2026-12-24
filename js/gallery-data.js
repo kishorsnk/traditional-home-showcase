@@ -32,7 +32,7 @@ window.HOME_GALLERY = [
   { id: 13, floor: "ground", room: "Parking", title: "Parking - Compound Back View", image: "assets/images/G-Compound-back-view.png" },
   { id: 14, floor: "ground", room: "Parking", title: "Parking - Front Wall Tiles", image: "assets/images/G-Front wall-Tiles.png" },
   { id: 15, floor: "ground", room: "Parking", title: "Parking - Side Wall", image: "assets/images/G-Parking-side-wall.png" },
-  { id: 16, floor: "ground", room: "Parking", title: "Parking - Staircase Wall", image: "assets/images/G-Stairs-wall.png" },
+  { id: 16, floor: "ground", room: "Parking", title: "Parking - Staircase Wall", image: "assets/images/G-Stairs.png" },
 
   // GROUND FLOOR - UTILITY
   { id: 17, floor: "ground", room: "Utility", title: "Utility - Wall 1", image: "assets/images/G-Utility-wall-1.png" },

@@ -8,6 +8,7 @@
 */
 
 
+
 window.HOME_GALLERY = [
   // FLOOR PLANS
   { id: 1, floor: "plan", room: "Ground Floor", title: "Ground Floor Plan", image: "assets/images/GroundFloorPlan.png" },
@@ -50,28 +51,31 @@ window.HOME_GALLERY = [
   { id: 26, floor: "ground", room: "Bedroom 2", title: "Bedroom 2 - Wall 3", image: "assets/images/G-Bedroom-wall-3.png" },
   { id: 27, floor: "ground", room: "Bedroom 2", title: "Bedroom 2 - Wall 4", image: "assets/images/G-Bedroom-wall-4.png" },
 
+  // GROUND FLOOR - KITCHEN
+  { id: 28, floor: "ground", room: "Kitchen", title: "Kitchen - Wall 1", image: "assets/images/G-Kitchen-wall-1.png" },
+  { id: 29, floor: "ground", room: "Kitchen", title: "Kitchen - Wall 2", image: "assets/images/G-Kitchen-wall-2.png" },
+
   // GROUND FLOOR - POOJA ROOM
-  { id: 28, floor: "ground", room: "Pooja Room", title: "Pooja Room", image: "assets/images/G-Pooja-Room.png" },
+  { id: 30, floor: "ground", room: "Pooja Room", title: "Pooja Room", image: "assets/images/G-Pooja-Room.png" },
 
   // GROUND FLOOR - BATHROOM
-  { id: 29, floor: "ground", room: "Bathroom", title: "Bathroom - Entrance", image: "assets/images/G-Bathroom-entrance.png" },
-  { id: 30, floor: "ground", room: "Bathroom", title: "Bathroom - Main View", image: "assets/images/G-Bathroom.png" },
-  { id: 31, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 1", image: "assets/images/G-Bathroom-wall-1.png" },
-  { id: 32, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 2", image: "assets/images/G-Bathroom-wall-2.png" },
-  { id: 33, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 3", image: "assets/images/G-Bathroom-wall-3.png" },
-  { id: 34, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 4", image: "assets/images/G-Bathroom-wall-4.png" },
+  { id: 31, floor: "ground", room: "Bathroom", title: "Bathroom - Entrance", image: "assets/images/G-Bathroom-entrance.png" },
+  { id: 32, floor: "ground", room: "Bathroom", title: "Bathroom - Main View", image: "assets/images/G-Bathroom.png" },
+  { id: 33, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 1", image: "assets/images/G-Bathroom-wall-1.png" },
+  { id: 34, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 2", image: "assets/images/G-Bathroom-wall-2.png" },
+  { id: 35, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 3", image: "assets/images/G-Bathroom-wall-3.png" },
+  { id: 36, floor: "ground", room: "Bathroom", title: "Bathroom - Wall 4", image: "assets/images/G-Bathroom-wall-4.png" },
 
   // GROUND FLOOR - STAIRCASE
-  { id: 35, floor: "ground", room: "Staircase", title: "Staircase - Main View", image: "assets/images/G-Stairs.png" },
-  { id: 36, floor: "ground", room: "Staircase", title: "Staircase - Front View", image: "assets/images/G-Stairs-front-view.png" },
+  { id: 37, floor: "ground", room: "Staircase", title: "Staircase - Main View", image: "assets/images/G-Stairs.png" },
+  { id: 38, floor: "ground", room: "Staircase", title: "Staircase - Front View", image: "assets/images/G-Stairs-front-view.png" },
 
   // FIRST FLOOR
-  { id: 37, floor: "first", room: "Family Lounge", title: "Family Lounge", image: "assets/images/add-your-family-lounge-image.webp" },
-  { id: 38, floor: "first", room: "Bedroom 1", title: "First Floor - Bedroom 1", image: "assets/images/add-your-first-bedroom-1-image.webp" },
-  { id: 39, floor: "first", room: "Bedroom 2", title: "First Floor - Bedroom 2", image: "assets/images/add-your-first-bedroom-2-image.webp" },
-  { id: 40, floor: "first", room: "Bathroom", title: "First Floor - Bathroom", image: "assets/images/add-your-first-bathroom-image.webp" },
-  { id: 41, floor: "first", room: "Balcony", title: "First Floor - Balcony", image: "assets/images/add-your-balcony-image.webp" },
-  { id: 42, floor: "first", room: "Terrace", title: "First Floor - Terrace", image: "assets/images/add-your-terrace-image.webp" },
-  { id: 43, floor: "first", room: "Staircase", title: "First Floor - Staircase", image: "assets/images/add-your-first-staircase-image.webp" }
+  { id: 39, floor: "first", room: "Family Lounge", title: "Family Lounge", image: "assets/images/add-your-family-lounge-image.webp" },
+  { id: 40, floor: "first", room: "Bedroom 1", title: "First Floor - Bedroom 1", image: "assets/images/add-your-first-bedroom-1-image.webp" },
+  { id: 41, floor: "first", room: "Bedroom 2", title: "First Floor - Bedroom 2", image: "assets/images/add-your-first-bedroom-2-image.webp" },
+  { id: 42, floor: "first", room: "Bathroom", title: "First Floor - Bathroom", image: "assets/images/add-your-first-bathroom-image.webp" },
+  { id: 43, floor: "first", room: "Balcony", title: "First Floor - Balcony", image: "assets/images/add-your-balcony-image.webp" },
+  { id: 44, floor: "first", room: "Terrace", title: "First Floor - Terrace", image: "assets/images/add-your-terrace-image.webp" },
+  { id: 45, floor: "first", room: "Staircase", title: "First Floor - Staircase", image: "assets/images/add-your-first-staircase-image.webp" }
 ];
-

@@ -15,7 +15,7 @@
       grid: "groundGallery",
       filters: "groundFilters",
       rooms: [
-        "All", "Front", "Parking", "Hall", "Kitchen",
+        "All", "Parking", "Hall", "Kitchen",
         "Bedroom 1", "Bedroom 2", "Pooja Room",
         "Bathroom", "Utility", "Staircase"
       ]

@@ -17,7 +17,7 @@
       rooms: [
         "All", "Parking", "Hall", "Kitchen",
         "Bedroom 1", "Bedroom 2", "Pooja Room",
-        "Bathroom", "Utility", "Staircase"
+        "Bathroom", "Utility", "Staircase", "Flooring", "Ceiling"
       ]
     },
     {
@@ -35,6 +35,14 @@
       filters: "exteriorFilters",
       rooms: [
         "All", "Front Elevation", "Night View"
+      ]
+    },
+    {
+      key: "common",
+      grid: "commonGallery",
+      filters: "commonFilters",
+      rooms: [
+        "Common"
       ]
     },
     {
